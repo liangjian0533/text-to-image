@@ -1,6 +1,12 @@
 # text-to-image
 
-文生图工具。基于 Runway 官方 Python SDK 调用 `text_to_image` 接口，将文字描述生成图片。
+基于 Runway 官方 Python SDK 的 AI 生成工具集，包含文生图、文生视频与图生视频三个脚本。
+
+## 包含的工具
+
+- `generate.py`：文生图，调用 `text_to_image` 接口。
+- `text_to_video.py`：文生视频，调用 `text_to_video` 接口。
+- `image_to_video.py`：图生视频，调用 `image_to_video` 接口。
 
 ## 前置条件
 
@@ -22,14 +28,29 @@ RUNWAYML_API_SECRET=你的密钥
 
 ## 用法
 
+文生图：
+
 ```bash
 python generate.py "雪地中的帝企鹅，野生动物纪实摄影"
-
-# 指定模型与宽高比
 python generate.py "一只猫" --model seedream5_flash --ratio 1376:768
 ```
 
-脚本等待任务完成后，打印输出图片的链接。
+文生视频：
+
+```bash
+python text_to_video.py "山间日出的延时摄影"
+python text_to_video.py "海浪拍打礁石" --model seedance2_5 --ratio 1280:720 --duration 5
+```
+
+图生视频：
+
+```bash
+python image_to_video.py "图片URL" "云朵从画面一侧飘到另一侧"
+```
+
+第一个参数也可传入 base64 编码的 data URI，用于本地图片。
+
+三个脚本均在任务完成后打印输出链接。
 
 ## 说明
 
