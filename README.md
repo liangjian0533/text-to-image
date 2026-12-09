@@ -11,13 +11,14 @@
 ## 前置条件
 
 1. 在 Runway 开发者门户创建 API Key 并充值 credits。完整步骤见 [CREDENTIALS.md](CREDENTIALS.md)。
-2. 安装依赖：
+2. 若需了解项目角色的权限边界，参见 [ROLES.md](ROLES.md)。
+3. 安装依赖：
 
 ```bash
 pip install runwayml python-dotenv
 ```
 
-3. 在项目根目录创建 `.env` 文件，内容如下：
+4. 在项目根目录创建 `.env` 文件，内容如下：
 
 ```
 RUNWAYML_API_SECRET=你的密钥
